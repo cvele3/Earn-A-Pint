@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<!-- IMPORTANT: Replace the app id UUID before first publish to Connect IQ Store.
+     Once published, this UUID is permanent — changing it creates a new app listing. -->
+<iq:manifest xmlns:iq="http://www.garmin.com/xml/ciq" version="3">
+    <iq:application
+        entry="EarnAPintView"
+        id="a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+        minSdkVersion="3.4.0"
+        name="@Strings.AppName"
+        targetSdkVersion="3.4.0"
+        type="datafield"
+        version="1.0.0">
+        <iq:products>
+            <iq:product id="fr255"/>
+        </iq:products>
+        <iq:permissions>
+            <iq:uses-permission id="FitContributor"/>
+        </iq:permissions>
+        <iq:languages>
+            <iq:language>eng</iq:language>
+        </iq:languages>
+    </iq:application>
+</iq:manifest>

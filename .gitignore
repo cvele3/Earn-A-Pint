@@ -1,0 +1,93 @@
+# --- Project-specific ---
+specs/
+CLAUDE.md
+
+# --- Build & binaries ---
+bin/
+*.prg
+*.iq
+*.bar
+*.o
+*.d
+
+# --- Secrets & env ---
+.env
+.env.*
+!.env.example
+*.der
+*.pem
+developer_key.*
+
+# --- OS ---
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.stackdump
+*.cab
+*.msi
+*.msix
+*.lnk
+
+# macOS
+.DS_Store
+__MACOSX/
+.AppleDouble
+.LSOverride
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+nohup.out
+
+# --- IDE / Editor ---
+# VS Code (keep shared config; ignore local/cache)
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/*.code-snippets
+*.vsix
+
+# Cursor
+.cursor/
+
+# JetBrains
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# --- Logs & temp ---
+*.log
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+.cache/
+
+# --- Misc ---
+*.bak
+*.orig

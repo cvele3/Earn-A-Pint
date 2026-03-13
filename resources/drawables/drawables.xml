@@ -1,0 +1,28 @@
+<!--
+    Pint glass sprite states — 5 PNG files required in this directory.
+
+    Recommended dimensions for Forerunner 255 (260x260 round screen):
+      Width:  80–100 px  (portrait glass silhouette)
+      Height: 110–140 px
+
+    Design guidelines:
+      - Original art (not derivative of any existing Garmin store app)
+      - High contrast, thick outlines — readable at a glance outdoors in motion
+      - No heavy gradients or tiny detail
+      - Liquid fill increases from empty → full
+      - 8-bit indexed or 24-bit RGB PNG (avoid RGBA where not needed)
+
+    Files needed:
+      pint_empty.png   — empty glass (0–24% fill)
+      pint_low.png     — low fill    (25–49%)
+      pint_medium.png  — medium fill (50–74%)
+      pint_high.png    — high fill   (75–99%)
+      pint_full.png    — full glass  (~100% / pint boundary)
+-->
+<drawables>
+    <bitmap id="pint_empty"  filename="pint_empty.png"/>
+    <bitmap id="pint_low"    filename="pint_low.png"/>
+    <bitmap id="pint_medium" filename="pint_medium.png"/>
+    <bitmap id="pint_high"   filename="pint_high.png"/>
+    <bitmap id="pint_full"   filename="pint_full.png"/>
+</drawables>

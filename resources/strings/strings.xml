@@ -1,0 +1,7 @@
+<strings>
+    <!-- App name shown in the Connect IQ Store and watch app picker -->
+    <string id="AppName">Earn-A-Pint</string>
+
+    <!-- Label shown in the Garmin data field picker on device -->
+    <string id="FieldLabel">Pints</string>
+</strings>
