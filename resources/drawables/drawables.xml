@@ -20,9 +20,10 @@
       pint_full.png    — full glass  (~100% / pint boundary)
 -->
 <drawables>
-    <bitmap id="pint_empty"  filename="pint_empty.png"/>
-    <bitmap id="pint_low"    filename="pint_low.png"/>
-    <bitmap id="pint_medium" filename="pint_medium.png"/>
-    <bitmap id="pint_high"   filename="pint_high.png"/>
-    <bitmap id="pint_full"   filename="pint_full.png"/>
+    <bitmap id="LauncherIcon"  filename="beer_mug_4.png"/>
+    <bitmap id="beer_mug_0"   filename="beer_mug_0.png"/>
+    <bitmap id="beer_mug_1"   filename="beer_mug_1.png"/>
+    <bitmap id="beer_mug_2"   filename="beer_mug_2.png"/>
+    <bitmap id="beer_mug_3"   filename="beer_mug_3.png"/>
+    <bitmap id="beer_mug_4"   filename="beer_mug_4.png"/>
 </drawables>

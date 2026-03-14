@@ -28,8 +28,12 @@ class EarnAPintView extends WatchUi.DataField {
     private const STATE_HIGH   as Number = 3;
     private const STATE_FULL   as Number = 4;
 
-    // Bitmap resources loaded once at init
-    private var mSprites as Array = [];
+    // Bitmap resources loaded once at init (separate vars to avoid runtime type errors in array)
+    private var mPintEmpty  as Graphics.BitmapType?;
+    private var mPintLow    as Graphics.BitmapType?;
+    private var mPintMedium as Graphics.BitmapType?;
+    private var mPintHigh   as Graphics.BitmapType?;
+    private var mPintFull   as Graphics.BitmapType?;
 
     // State updated by compute(), consumed by onUpdate()
     private var mCalories    as Number = 0;
@@ -39,14 +43,12 @@ class EarnAPintView extends WatchUi.DataField {
     function initialize() {
         DataField.initialize();
 
-        // Load all 5 pint sprite states once — never load inside onUpdate()
-        mSprites = [
-            WatchUi.loadResource(Rez.Drawables.pint_empty)  as WatchUi.BitmapResource,
-            WatchUi.loadResource(Rez.Drawables.pint_low)    as WatchUi.BitmapResource,
-            WatchUi.loadResource(Rez.Drawables.pint_medium) as WatchUi.BitmapResource,
-            WatchUi.loadResource(Rez.Drawables.pint_high)   as WatchUi.BitmapResource,
-            WatchUi.loadResource(Rez.Drawables.pint_full)   as WatchUi.BitmapResource
-        ];
+        // Load all 5 beer mug sprite states once — never load inside onUpdate()
+        mPintEmpty  = WatchUi.loadResource(Rez.Drawables.beer_mug_0) as WatchUi.BitmapResource;
+        mPintLow    = WatchUi.loadResource(Rez.Drawables.beer_mug_1) as WatchUi.BitmapResource;
+        mPintMedium = WatchUi.loadResource(Rez.Drawables.beer_mug_2) as WatchUi.BitmapResource;
+        mPintHigh   = WatchUi.loadResource(Rez.Drawables.beer_mug_3) as WatchUi.BitmapResource;
+        mPintFull   = WatchUi.loadResource(Rez.Drawables.beer_mug_4) as WatchUi.BitmapResource;
     }
 
     // Called by the system on each GPS/sensor data update.
@@ -85,29 +87,46 @@ class EarnAPintView extends WatchUi.DataField {
         return mPints;
     }
 
+    // Return the bitmap for the given state (avoids array + cast at runtime)
+    private function getSpriteForState(state as Number) as WatchUi.BitmapResource? {
+        switch (state) {
+            case STATE_EMPTY:  return mPintEmpty;
+            case STATE_LOW:    return mPintLow;
+            case STATE_MEDIUM: return mPintMedium;
+            case STATE_HIGH:   return mPintHigh;
+            case STATE_FULL:   return mPintFull;
+            default:           return mPintEmpty;
+        }
+    }
+
     // Custom draw: pint glass sprite + pint value + calorie hint
     function onUpdate(dc as Graphics.Dc) as Void {
         var w  = dc.getWidth();
         var h  = dc.getHeight();
         var cx = w / 2;
+        // Shift the whole group down slightly so it feels centred on the
+        // round screen (geometric centre reads visually high on a circle)
+        var cy = (h / 2) + 15;
 
         // Black background (high contrast, outdoor-readable)
         dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
         dc.clear();
 
-        // Draw the pint glass sprite — centered horizontally, upper area
-        var sprite = mSprites[mSpriteState] as WatchUi.BitmapResource;
-        var sw = sprite.getWidth();
-        var sh = sprite.getHeight();
-        var spriteX = cx - (sw / 2);
-        var spriteY = (h / 2) - sh - 10;   // just above center
-        dc.drawBitmap(spriteX, spriteY, sprite);
+        // Draw the pint glass sprite — centred horizontally, above the number
+        var sprite = getSpriteForState(mSpriteState);
+        if (sprite != null) {
+            var sw = sprite.getWidth();
+            var sh = sprite.getHeight();
+            var spriteX = cx - (sw / 2) + 10;
+            var spriteY = cy - sh - 8;
+            dc.drawBitmap(spriteX, spriteY, sprite);
+        }
 
         // Primary: cumulative pint value (e.g. "2.4")
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
         dc.drawText(
             cx,
-            h / 2,
+            cy,
             Graphics.FONT_NUMBER_MEDIUM,
             mPints.format("%.1f"),
             Graphics.TEXT_JUSTIFY_CENTER
@@ -117,7 +136,7 @@ class EarnAPintView extends WatchUi.DataField {
         dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
         dc.drawText(
             cx,
-            (h / 2) + 42,
+            cy + 42,
             Graphics.FONT_SMALL,
             mCalories.toString() + " kcal",
             Graphics.TEXT_JUSTIFY_CENTER

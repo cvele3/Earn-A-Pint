@@ -1,14 +1,19 @@
 # --- Project-specific ---
 specs/
 CLAUDE.md
+.claude/
 
 # --- Build & binaries ---
 bin/
 *.prg
+*.prg.debug.xml
 *.iq
 *.bar
 *.o
 *.d
+source/gen/
+source/mir/
+source/internal-mir/
 
 # --- Secrets & env ---
 .env
@@ -16,6 +21,7 @@ bin/
 !.env.example
 *.der
 *.pem
+developer_key
 developer_key.*
 
 # --- OS ---
